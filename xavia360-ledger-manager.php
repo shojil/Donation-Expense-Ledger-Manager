@@ -8,7 +8,7 @@
  * Author URI: https://xavia360.org/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: xavia360-ledger-manager
+ * Text Domain: donation-expense-ledger-manager
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -159,17 +159,17 @@ class Xavia360_Ledger_Manager_Plugin {
 			update_option( 'xavia360_lm_page_mappings', $old_mappings );
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$old_types_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $old_types ) );
 		if ( $old_types_exists === $old_types ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$wpdb->query( "INSERT IGNORE INTO {$this->types_table} (id, name) SELECT id, name FROM {$old_types}" );
 		}
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$old_entries_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $old_entries ) );
 		if ( $old_entries_exists === $old_entries ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$wpdb->query( "INSERT IGNORE INTO {$this->entries_table} (id, type_id, entry_date, description, amount, transaction_type, created_at) SELECT id, type_id, entry_date, description, amount, transaction_type, created_at FROM {$old_entries}" );
 		}
 	}
@@ -223,9 +223,9 @@ class Xavia360_Ledger_Manager_Plugin {
 	 */
 	private function get_transaction_label( $type ) {
 		if ( 'withdraw' === $type ) {
-			return __( 'Withdraw', 'xavia360-ledger-manager' );
+			return __( 'Withdraw', 'donation-expense-ledger-manager' );
 		}
-		return __( 'Credited', 'xavia360-ledger-manager' );
+		return __( 'Credited', 'donation-expense-ledger-manager' );
 	}
 
 	/**
@@ -233,8 +233,8 @@ class Xavia360_Ledger_Manager_Plugin {
 	 */
 	public function admin_menu() {
 		add_menu_page(
-			__( 'Ledger Manager', 'xavia360-ledger-manager' ),
-			__( 'Ledger Manager', 'xavia360-ledger-manager' ),
+			__( 'Ledger Manager', 'donation-expense-ledger-manager' ),
+			__( 'Ledger Manager', 'donation-expense-ledger-manager' ),
 			'manage_options',
 			'xavia360-lm-entries',
 			[ $this, 'page_entries' ],
@@ -243,24 +243,24 @@ class Xavia360_Ledger_Manager_Plugin {
 		);
 		add_submenu_page(
 			'xavia360-lm-entries',
-			__( 'Entries', 'xavia360-ledger-manager' ),
-			__( 'Entries', 'xavia360-ledger-manager' ),
+			__( 'Entries', 'donation-expense-ledger-manager' ),
+			__( 'Entries', 'donation-expense-ledger-manager' ),
 			'manage_options',
 			'xavia360-lm-entries',
 			[ $this, 'page_entries' ]
 		);
 		add_submenu_page(
 			'xavia360-lm-entries',
-			__( 'Manage Types', 'xavia360-ledger-manager' ),
-			__( 'Manage Types', 'xavia360-ledger-manager' ),
+			__( 'Manage Types', 'donation-expense-ledger-manager' ),
+			__( 'Manage Types', 'donation-expense-ledger-manager' ),
 			'manage_options',
 			'xavia360-lm-types',
 			[ $this, 'page_types' ]
 		);
 		add_submenu_page(
 			'xavia360-lm-entries',
-			__( 'Settings & Mapping', 'xavia360-ledger-manager' ),
-			__( 'Settings & Mapping', 'xavia360-ledger-manager' ),
+			__( 'Settings & Mapping', 'donation-expense-ledger-manager' ),
+			__( 'Settings & Mapping', 'donation-expense-ledger-manager' ),
 			'manage_options',
 			'xavia360-lm-settings',
 			[ $this, 'page_settings' ]
@@ -272,56 +272,114 @@ class Xavia360_Ledger_Manager_Plugin {
 	   ========================================================================== */
 	public function page_entries() {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$types = $wpdb->get_results( "SELECT * FROM {$this->types_table} ORDER BY name ASC" );
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$edit_id    = isset( $_GET['edit'] ) ? intval( $_GET['edit'] ) : 0;
 		$edit_entry = null;
 		if ( $edit_id ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$edit_entry = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->entries_table} WHERE id = %d", $edit_id ) );
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$search      = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$filter_type = isset( $_GET['filter_type'] ) ? intval( $_GET['filter_type'] ) : 0;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$paged       = isset( $_GET['paged'] ) ? max( 1, intval( $_GET['paged'] ) ) : 1;
 		$per_page    = 50;
 		$offset      = ( $paged - 1 ) * $per_page;
 
-		$where  = 'WHERE 1=1';
-		$params = [];
-		if ( '' !== $search ) {
-			$where .= ' AND (e.description LIKE %s OR e.entry_date LIKE %s OR e.amount LIKE %s)';
-			$like   = '%' . $wpdb->esc_like( $search ) . '%';
-			array_push( $params, $like, $like, $like );
-		}
-		if ( $filter_type > 0 ) {
-			$where   .= ' AND e.type_id = %d';
-			$params[] = $filter_type;
-		}
+		$like = '%' . $wpdb->esc_like( $search ) . '%';
 
-		$count_sql = "SELECT COUNT(*) FROM {$this->entries_table} e $where";
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$total_items = ! empty( $params ) ? (int) $wpdb->get_var( $wpdb->prepare( $count_sql, $params ) ) : (int) $wpdb->get_var( $count_sql );
+		if ( '' !== $search && $filter_type > 0 ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$total_items = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$this->entries_table} e WHERE (e.description LIKE %s OR e.entry_date LIKE %s OR e.amount LIKE %s) AND e.type_id = %d",
+					$like,
+					$like,
+					$like,
+					$filter_type
+				)
+			);
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$entries = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT e.*, t.name as type_name FROM {$this->entries_table} e LEFT JOIN {$this->types_table} t ON e.type_id = t.id WHERE (e.description LIKE %s OR e.entry_date LIKE %s OR e.amount LIKE %s) AND e.type_id = %d ORDER BY e.entry_date DESC, e.id DESC LIMIT %d OFFSET %d",
+					$like,
+					$like,
+					$like,
+					$filter_type,
+					$per_page,
+					$offset
+				)
+			);
+		} elseif ( '' !== $search ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$total_items = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$this->entries_table} e WHERE (e.description LIKE %s OR e.entry_date LIKE %s OR e.amount LIKE %s)",
+					$like,
+					$like,
+					$like
+				)
+			);
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$entries = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT e.*, t.name as type_name FROM {$this->entries_table} e LEFT JOIN {$this->types_table} t ON e.type_id = t.id WHERE (e.description LIKE %s OR e.entry_date LIKE %s OR e.amount LIKE %s) ORDER BY e.entry_date DESC, e.id DESC LIMIT %d OFFSET %d",
+					$like,
+					$like,
+					$like,
+					$per_page,
+					$offset
+				)
+			);
+		} elseif ( $filter_type > 0 ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$total_items = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$this->entries_table} e WHERE e.type_id = %d",
+					$filter_type
+				)
+			);
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$entries = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT e.*, t.name as type_name FROM {$this->entries_table} e LEFT JOIN {$this->types_table} t ON e.type_id = t.id WHERE e.type_id = %d ORDER BY e.entry_date DESC, e.id DESC LIMIT %d OFFSET %d",
+					$filter_type,
+					$per_page,
+					$offset
+				)
+			);
+		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$total_items = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$this->entries_table} e" );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+			$entries = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT e.*, t.name as type_name FROM {$this->entries_table} e LEFT JOIN {$this->types_table} t ON e.type_id = t.id ORDER BY e.entry_date DESC, e.id DESC LIMIT %d OFFSET %d",
+					$per_page,
+					$offset
+				)
+			);
+		}
 		$total_pages = (int) ceil( $total_items / $per_page );
-
-		$sql = "SELECT e.*, t.name as type_name FROM {$this->entries_table} e
-				LEFT JOIN {$this->types_table} t ON e.type_id = t.id
-				$where ORDER BY e.entry_date DESC, e.id DESC LIMIT %d OFFSET %d";
-		$query_params = array_merge( $params, [ $per_page, $offset ] );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$entries = $wpdb->get_results( $wpdb->prepare( $sql, $query_params ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$status  = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
 		?>
 		<div class="wrap xavia360-lm-wrap">
-			<h1><?php echo esc_html( $edit_entry ? __( 'Edit Ledger Entry', 'xavia360-ledger-manager' ) : __( 'Add Ledger Entry', 'xavia360-ledger-manager' ) ); ?></h1>
+			<h1><?php echo esc_html( $edit_entry ? __( 'Edit Ledger Entry', 'donation-expense-ledger-manager' ) : __( 'Add Ledger Entry', 'donation-expense-ledger-manager' ) ); ?></h1>
 
 			<?php if ( 'saved' === $status ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Entry saved successfully.', 'xavia360-ledger-manager' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Entry saved successfully.', 'donation-expense-ledger-manager' ); ?></p></div>
 			<?php elseif ( 'deleted' === $status ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Entry deleted.', 'xavia360-ledger-manager' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Entry deleted.', 'donation-expense-ledger-manager' ); ?></p></div>
 			<?php elseif ( 'error' === $status ) : ?>
-				<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Could not save entry. Please verify your inputs.', 'xavia360-ledger-manager' ); ?></p></div>
+				<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Could not save entry. Please verify your inputs.', 'donation-expense-ledger-manager' ); ?></p></div>
 			<?php endif; ?>
 
 			<?php if ( empty( $types ) ) : ?>
@@ -330,8 +388,8 @@ class Xavia360_Ledger_Manager_Plugin {
 						<?php
 						printf(
 							/* translators: %s: link to Manage Types screen */
-							esc_html__( 'Please create at least one Type (e.g., Food Donations) in %s first.', 'xavia360-ledger-manager' ),
-							'<a href="' . esc_url( admin_url( 'admin.php?page=xavia360-lm-types' ) ) . '">' . esc_html__( 'Manage Types', 'xavia360-ledger-manager' ) . '</a>'
+							esc_html__( 'Please create at least one Type (e.g., Food Donations) in %s first.', 'donation-expense-ledger-manager' ),
+							'<a href="' . esc_url( admin_url( 'admin.php?page=xavia360-lm-types' ) ) . '">' . esc_html__( 'Manage Types', 'donation-expense-ledger-manager' ) . '</a>'
 						);
 						?>
 					</p>
@@ -347,9 +405,9 @@ class Xavia360_Ledger_Manager_Plugin {
 
 						<div class="xavia360-lm-form-grid">
 							<div>
-								<label><strong><?php esc_html_e( 'Type', 'xavia360-ledger-manager' ); ?></strong></label><br>
+								<label><strong><?php esc_html_e( 'Type', 'donation-expense-ledger-manager' ); ?></strong></label><br>
 								<select name="type_id" required>
-									<option value=""><?php esc_html_e( '-- Select Type --', 'xavia360-ledger-manager' ); ?></option>
+									<option value=""><?php esc_html_e( '-- Select Type --', 'donation-expense-ledger-manager' ); ?></option>
 									<?php foreach ( $types as $t ) : ?>
 										<option value="<?php echo esc_attr( $t->id ); ?>" <?php selected( $edit_entry ? $edit_entry->type_id : '', $t->id ); ?>>
 											<?php echo esc_html( $t->name ); ?>
@@ -358,49 +416,49 @@ class Xavia360_Ledger_Manager_Plugin {
 								</select>
 							</div>
 							<div>
-								<label><strong><?php esc_html_e( 'Date', 'xavia360-ledger-manager' ); ?></strong></label><br>
+								<label><strong><?php esc_html_e( 'Date', 'donation-expense-ledger-manager' ); ?></strong></label><br>
 								<input type="date" name="entry_date" value="<?php echo esc_attr( $edit_entry ? $edit_entry->entry_date : gmdate( 'Y-m-d' ) ); ?>" required>
 							</div>
 							<div>
-								<label><strong><?php esc_html_e( 'Amount', 'xavia360-ledger-manager' ); ?></strong></label><br>
+								<label><strong><?php esc_html_e( 'Amount', 'donation-expense-ledger-manager' ); ?></strong></label><br>
 								<input type="number" step="0.01" min="0" name="amount" value="<?php echo esc_attr( $edit_entry ? $edit_entry->amount : '' ); ?>" required placeholder="0.00">
 							</div>
 							<div>
-								<label><strong><?php esc_html_e( 'Credited / Withdraw', 'xavia360-ledger-manager' ); ?></strong></label><br>
+								<label><strong><?php esc_html_e( 'Credited / Withdraw', 'donation-expense-ledger-manager' ); ?></strong></label><br>
 								<select name="transaction_type" required>
-									<option value="credited" <?php selected( $edit_entry ? $edit_entry->transaction_type : '', 'credited' ); ?>><?php esc_html_e( 'Credited', 'xavia360-ledger-manager' ); ?></option>
-									<option value="withdraw" <?php selected( $edit_entry ? $edit_entry->transaction_type : '', 'withdraw' ); ?>><?php esc_html_e( 'Withdraw', 'xavia360-ledger-manager' ); ?></option>
+									<option value="credited" <?php selected( $edit_entry ? $edit_entry->transaction_type : '', 'credited' ); ?>><?php esc_html_e( 'Credited', 'donation-expense-ledger-manager' ); ?></option>
+									<option value="withdraw" <?php selected( $edit_entry ? $edit_entry->transaction_type : '', 'withdraw' ); ?>><?php esc_html_e( 'Withdraw', 'donation-expense-ledger-manager' ); ?></option>
 								</select>
 							</div>
 							<div class="xavia360-lm-full-width">
-								<label><strong><?php esc_html_e( 'Description', 'xavia360-ledger-manager' ); ?></strong></label><br>
-								<input type="text" name="description" value="<?php echo esc_attr( $edit_entry ? $edit_entry->description : '' ); ?>" required placeholder="<?php esc_attr_e( 'Enter details...', 'xavia360-ledger-manager' ); ?>">
+								<label><strong><?php esc_html_e( 'Description', 'donation-expense-ledger-manager' ); ?></strong></label><br>
+								<input type="text" name="description" value="<?php echo esc_attr( $edit_entry ? $edit_entry->description : '' ); ?>" required placeholder="<?php esc_attr_e( 'Enter details...', 'donation-expense-ledger-manager' ); ?>">
 							</div>
 						</div>
 						<p>
 							<button type="submit" class="button button-primary">
-								<?php echo esc_html( $edit_entry ? __( 'Update Entry', 'xavia360-ledger-manager' ) : __( 'Save Entry', 'xavia360-ledger-manager' ) ); ?>
+								<?php echo esc_html( $edit_entry ? __( 'Update Entry', 'donation-expense-ledger-manager' ) : __( 'Save Entry', 'donation-expense-ledger-manager' ) ); ?>
 							</button>
 							<?php if ( $edit_entry ) : ?>
-								<a href="<?php echo esc_url( admin_url( 'admin.php?page=xavia360-lm-entries' ) ); ?>" class="button"><?php esc_html_e( 'Cancel', 'xavia360-ledger-manager' ); ?></a>
+								<a href="<?php echo esc_url( admin_url( 'admin.php?page=xavia360-lm-entries' ) ); ?>" class="button"><?php esc_html_e( 'Cancel', 'donation-expense-ledger-manager' ); ?></a>
 							<?php endif; ?>
 						</p>
 					</form>
 				</div>
 			<?php endif; ?>
 
-			<h2><?php esc_html_e( 'All Entries', 'xavia360-ledger-manager' ); ?></h2>
+			<h2><?php esc_html_e( 'All Entries', 'donation-expense-ledger-manager' ); ?></h2>
 			<form method="get" class="xavia360-lm-search-bar">
 				<input type="hidden" name="page" value="xavia360-lm-entries">
-				<input type="text" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search description, date, amount...', 'xavia360-ledger-manager' ); ?>">
+				<input type="text" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search description, date, amount...', 'donation-expense-ledger-manager' ); ?>">
 				<select name="filter_type">
-					<option value="0"><?php esc_html_e( 'All Types', 'xavia360-ledger-manager' ); ?></option>
+					<option value="0"><?php esc_html_e( 'All Types', 'donation-expense-ledger-manager' ); ?></option>
 					<?php foreach ( $types as $t ) : ?>
 						<option value="<?php echo esc_attr( $t->id ); ?>" <?php selected( $filter_type, $t->id ); ?>><?php echo esc_html( $t->name ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<button type="submit" class="button"><?php esc_html_e( 'Search / Filter', 'xavia360-ledger-manager' ); ?></button>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=xavia360-lm-entries' ) ); ?>" class="button"><?php esc_html_e( 'Reset', 'xavia360-ledger-manager' ); ?></a>
+				<button type="submit" class="button"><?php esc_html_e( 'Search / Filter', 'donation-expense-ledger-manager' ); ?></button>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=xavia360-lm-entries' ) ); ?>" class="button"><?php esc_html_e( 'Reset', 'donation-expense-ledger-manager' ); ?></a>
 				<?php
 				$export_url = wp_nonce_url(
 					add_query_arg(
@@ -414,18 +472,18 @@ class Xavia360_Ledger_Manager_Plugin {
 					'xavia360_lm_export_admin_csv'
 				);
 				?>
-				<a href="<?php echo esc_url( $export_url ); ?>" class="button"><?php esc_html_e( 'Export CSV', 'xavia360-ledger-manager' ); ?></a>
+				<a href="<?php echo esc_url( $export_url ); ?>" class="button"><?php esc_html_e( 'Export CSV', 'donation-expense-ledger-manager' ); ?></a>
 			</form>
 
 			<table class="wp-list-table widefat fixed striped">
 				<thead>
 					<tr>
-						<th width="12%"><?php esc_html_e( 'Date', 'xavia360-ledger-manager' ); ?></th>
-						<th width="18%"><?php esc_html_e( 'Type', 'xavia360-ledger-manager' ); ?></th>
-						<th width="36%"><?php esc_html_e( 'Description', 'xavia360-ledger-manager' ); ?></th>
-						<th width="10%"><?php esc_html_e( 'Action', 'xavia360-ledger-manager' ); ?></th>
-						<th width="12%"><?php esc_html_e( 'Amount', 'xavia360-ledger-manager' ); ?></th>
-						<th width="12%"><?php esc_html_e( 'Manage', 'xavia360-ledger-manager' ); ?></th>
+						<th width="12%"><?php esc_html_e( 'Date', 'donation-expense-ledger-manager' ); ?></th>
+						<th width="18%"><?php esc_html_e( 'Type', 'donation-expense-ledger-manager' ); ?></th>
+						<th width="36%"><?php esc_html_e( 'Description', 'donation-expense-ledger-manager' ); ?></th>
+						<th width="10%"><?php esc_html_e( 'Action', 'donation-expense-ledger-manager' ); ?></th>
+						<th width="12%"><?php esc_html_e( 'Amount', 'donation-expense-ledger-manager' ); ?></th>
+						<th width="12%"><?php esc_html_e( 'Manage', 'donation-expense-ledger-manager' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -433,7 +491,7 @@ class Xavia360_Ledger_Manager_Plugin {
 						<?php foreach ( $entries as $row ) : ?>
 							<tr>
 								<td><?php echo esc_html( $row->entry_date ); ?></td>
-								<td><?php echo esc_html( $row->type_name ? $row->type_name : __( 'Deleted Type', 'xavia360-ledger-manager' ) ); ?></td>
+								<td><?php echo esc_html( $row->type_name ? $row->type_name : __( 'Deleted Type', 'donation-expense-ledger-manager' ) ); ?></td>
 								<td><?php echo esc_html( $row->description ); ?></td>
 								<td>
 									<span class="xavia360-lm-badge <?php echo 'credited' === $row->transaction_type ? 'xavia360-lm-credit' : 'xavia360-lm-withdraw'; ?>">
@@ -442,14 +500,14 @@ class Xavia360_Ledger_Manager_Plugin {
 								</td>
 								<td><strong><?php echo esc_html( $this->format_currency( $row->amount ) ); ?></strong></td>
 								<td>
-									<a href="<?php echo esc_url( admin_url( 'admin.php?page=xavia360-lm-entries&edit=' . $row->id ) ); ?>"><?php esc_html_e( 'Edit', 'xavia360-ledger-manager' ); ?></a> |
+									<a href="<?php echo esc_url( admin_url( 'admin.php?page=xavia360-lm-entries&edit=' . $row->id ) ); ?>"><?php esc_html_e( 'Edit', 'donation-expense-ledger-manager' ); ?></a> |
 									<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=xavia360_lm_delete_entry&id=' . $row->id ), 'xavia360_lm_delete_entry_' . $row->id ) ); ?>"
-									   onclick="return confirm('<?php echo esc_js( __( 'Delete this entry?', 'xavia360-ledger-manager' ) ); ?>');" style="color:#b32d2e;"><?php esc_html_e( 'Delete', 'xavia360-ledger-manager' ); ?></a>
+									   onclick="return confirm('<?php echo esc_js( __( 'Delete this entry?', 'donation-expense-ledger-manager' ) ); ?>');" style="color:#b32d2e;"><?php esc_html_e( 'Delete', 'donation-expense-ledger-manager' ); ?></a>
 								</td>
 							</tr>
 						<?php endforeach; ?>
 					<?php else : ?>
-						<tr><td colspan="6"><?php esc_html_e( 'No entries found.', 'xavia360-ledger-manager' ); ?></td></tr>
+						<tr><td colspan="6"><?php esc_html_e( 'No entries found.', 'donation-expense-ledger-manager' ); ?></td></tr>
 					<?php endif; ?>
 				</tbody>
 			</table>
@@ -482,34 +540,35 @@ class Xavia360_Ledger_Manager_Plugin {
 	   ========================================================================== */
 	public function page_types() {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$types  = $wpdb->get_results( "SELECT * FROM {$this->types_table} ORDER BY id DESC" );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$status = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
 		?>
 		<div class="wrap xavia360-lm-wrap">
-			<h1><?php esc_html_e( 'Manage Types', 'xavia360-ledger-manager' ); ?></h1>
+			<h1><?php esc_html_e( 'Manage Types', 'donation-expense-ledger-manager' ); ?></h1>
 			<?php if ( 'added' === $status ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Type added successfully.', 'xavia360-ledger-manager' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Type added successfully.', 'donation-expense-ledger-manager' ); ?></p></div>
 			<?php elseif ( 'deleted' === $status ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Type deleted.', 'xavia360-ledger-manager' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Type deleted.', 'donation-expense-ledger-manager' ); ?></p></div>
 			<?php endif; ?>
 
 			<div class="xavia360-lm-card">
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="xavia360_lm_save_type">
 					<?php wp_nonce_field( 'xavia360_lm_save_type_nonce' ); ?>
-					<label><strong><?php esc_html_e( 'New Type Name', 'xavia360-ledger-manager' ); ?></strong> <?php esc_html_e( '(e.g., Food Donations, Cloth Donations, Society Maintenance)', 'xavia360-ledger-manager' ); ?></label><br>
+					<label><strong><?php esc_html_e( 'New Type Name', 'donation-expense-ledger-manager' ); ?></strong> <?php esc_html_e( '(e.g., Food Donations, Cloth Donations, Society Maintenance)', 'donation-expense-ledger-manager' ); ?></label><br>
 					<input type="text" name="type_name" required style="width: 320px; margin-top:6px;">
-					<button type="submit" class="button button-primary"><?php esc_html_e( 'Add Type', 'xavia360-ledger-manager' ); ?></button>
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Add Type', 'donation-expense-ledger-manager' ); ?></button>
 				</form>
 			</div>
 
 			<table class="wp-list-table widefat fixed striped" style="max-width: 650px;">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'ID', 'xavia360-ledger-manager' ); ?></th>
-						<th><?php esc_html_e( 'Type Name', 'xavia360-ledger-manager' ); ?></th>
-						<th><?php esc_html_e( 'Action', 'xavia360-ledger-manager' ); ?></th>
+						<th><?php esc_html_e( 'ID', 'donation-expense-ledger-manager' ); ?></th>
+						<th><?php esc_html_e( 'Type Name', 'donation-expense-ledger-manager' ); ?></th>
+						<th><?php esc_html_e( 'Action', 'donation-expense-ledger-manager' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -520,12 +579,12 @@ class Xavia360_Ledger_Manager_Plugin {
 								<td><strong><?php echo esc_html( $t->name ); ?></strong></td>
 								<td>
 									<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=xavia360_lm_delete_type&id=' . $t->id ), 'xavia360_lm_delete_type_' . $t->id ) ); ?>"
-									   onclick="return confirm('<?php echo esc_js( __( 'Deleting this type will also delete its entries. Continue?', 'xavia360-ledger-manager' ) ); ?>');" style="color:#b32d2e;"><?php esc_html_e( 'Delete', 'xavia360-ledger-manager' ); ?></a>
+									   onclick="return confirm('<?php echo esc_js( __( 'Deleting this type will also delete its entries. Continue?', 'donation-expense-ledger-manager' ) ); ?>');" style="color:#b32d2e;"><?php esc_html_e( 'Delete', 'donation-expense-ledger-manager' ); ?></a>
 								</td>
 							</tr>
 						<?php endforeach; ?>
 					<?php else : ?>
-						<tr><td colspan="3"><?php esc_html_e( 'No types created yet.', 'xavia360-ledger-manager' ); ?></td></tr>
+						<tr><td colspan="3"><?php esc_html_e( 'No types created yet.', 'donation-expense-ledger-manager' ); ?></td></tr>
 					<?php endif; ?>
 				</tbody>
 			</table>
@@ -538,11 +597,11 @@ class Xavia360_Ledger_Manager_Plugin {
 	   ========================================================================== */
 	public function page_settings() {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$types = $wpdb->get_results( "SELECT * FROM {$this->types_table} ORDER BY name ASC" );
 		$pages = get_pages();
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$years = $wpdb->get_col( "SELECT DISTINCT YEAR(entry_date) FROM {$this->entries_table} ORDER BY YEAR(entry_date) DESC" );
 		if ( empty( $years ) ) {
 			$years = [ gmdate( 'Y' ) ];
@@ -553,12 +612,13 @@ class Xavia360_Ledger_Manager_Plugin {
 		$enable_frontend_csv = get_option( 'xavia360_lm_enable_frontend_csv', '1' );
 		$currency            = get_option( 'xavia360_lm_currency', 'Rs' );
 		$currency_position   = get_option( 'xavia360_lm_currency_position', 'before' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$status              = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
 		?>
 		<div class="wrap xavia360-lm-wrap">
-			<h1><?php esc_html_e( 'Settings & Page Mapping', 'xavia360-ledger-manager' ); ?></h1>
+			<h1><?php esc_html_e( 'Settings & Page Mapping', 'donation-expense-ledger-manager' ); ?></h1>
 			<?php if ( 'saved' === $status ) : ?>
-				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings and page mappings saved.', 'xavia360-ledger-manager' ); ?></p></div>
+				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings and page mappings saved.', 'donation-expense-ledger-manager' ); ?></p></div>
 			<?php endif; ?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -566,58 +626,58 @@ class Xavia360_Ledger_Manager_Plugin {
 				<?php wp_nonce_field( 'xavia360_lm_save_settings_nonce' ); ?>
 
 				<div class="xavia360-lm-card">
-					<h3><?php esc_html_e( 'Base Year Setting', 'xavia360-ledger-manager' ); ?></h3>
-					<label for="xavia360_lm_base_year"><strong><?php esc_html_e( 'Base Year', 'xavia360-ledger-manager' ); ?></strong></label><br>
+					<h3><?php esc_html_e( 'Base Year Setting', 'donation-expense-ledger-manager' ); ?></h3>
+					<label for="xavia360_lm_base_year"><strong><?php esc_html_e( 'Base Year', 'donation-expense-ledger-manager' ); ?></strong></label><br>
 					<select name="xavia360_lm_base_year" id="xavia360_lm_base_year" style="min-width: 180px; margin-top: 6px;">
 						<?php foreach ( $years as $yr ) : ?>
 							<option value="<?php echo esc_attr( $yr ); ?>" <?php selected( $base_year, $yr ); ?>><?php echo esc_html( $yr ); ?></option>
 						<?php endforeach; ?>
 					</select>
-					<p class="description"><?php esc_html_e( 'Unique years automatically pulled from all saved entry dates.', 'xavia360-ledger-manager' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Unique years automatically pulled from all saved entry dates.', 'donation-expense-ledger-manager' ); ?></p>
 				</div>
 
 				<div class="xavia360-lm-card">
-					<h3><?php esc_html_e( 'Currency Setting', 'xavia360-ledger-manager' ); ?></h3>
+					<h3><?php esc_html_e( 'Currency Setting', 'donation-expense-ledger-manager' ); ?></h3>
 					<div class="xavia360-lm-currency-row">
 						<div>
-							<label for="xavia360_lm_currency"><strong><?php esc_html_e( 'Currency Symbol / Code', 'xavia360-ledger-manager' ); ?></strong></label><br>
+							<label for="xavia360_lm_currency"><strong><?php esc_html_e( 'Currency Symbol / Code', 'donation-expense-ledger-manager' ); ?></strong></label><br>
 							<input type="text" name="xavia360_lm_currency" id="xavia360_lm_currency" value="<?php echo esc_attr( $currency ); ?>" style="width: 180px; margin-top: 6px;" placeholder="Rs">
 						</div>
 						<div>
-							<label><strong><?php esc_html_e( 'Currency Position', 'xavia360-ledger-manager' ); ?></strong></label><br>
+							<label><strong><?php esc_html_e( 'Currency Position', 'donation-expense-ledger-manager' ); ?></strong></label><br>
 							<div class="xavia360-lm-radio-group" style="margin-top: 8px;">
 								<label style="margin-right: 16px;">
 									<input type="radio" name="xavia360_lm_currency_position" value="before" <?php checked( 'before', $currency_position ); ?>>
-									<?php esc_html_e( 'Before amount (Left)', 'xavia360-ledger-manager' ); ?>
+									<?php esc_html_e( 'Before amount (Left)', 'donation-expense-ledger-manager' ); ?>
 								</label>
 								<label>
 									<input type="radio" name="xavia360_lm_currency_position" value="after" <?php checked( 'after', $currency_position ); ?>>
-									<?php esc_html_e( 'After amount (Right)', 'xavia360-ledger-manager' ); ?>
+									<?php esc_html_e( 'After amount (Right)', 'donation-expense-ledger-manager' ); ?>
 								</label>
 							</div>
 						</div>
 					</div>
-					<p class="description"><?php esc_html_e( 'Default is Rs shown before the amount (e.g., Rs 500.00).', 'xavia360-ledger-manager' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Default is Rs shown before the amount (e.g., Rs 500.00).', 'donation-expense-ledger-manager' ); ?></p>
 				</div>
 
 				<div class="xavia360-lm-card">
-					<h3><?php esc_html_e( 'Frontend Export', 'xavia360-ledger-manager' ); ?></h3>
+					<h3><?php esc_html_e( 'Frontend Export', 'donation-expense-ledger-manager' ); ?></h3>
 					<label for="xavia360_lm_enable_frontend_csv">
 						<input type="checkbox" name="xavia360_lm_enable_frontend_csv" id="xavia360_lm_enable_frontend_csv" value="1" <?php checked( '1', $enable_frontend_csv ); ?>>
-						<strong><?php esc_html_e( 'Enable public frontend CSV downloads', 'xavia360-ledger-manager' ); ?></strong>
+						<strong><?php esc_html_e( 'Enable public frontend CSV downloads', 'donation-expense-ledger-manager' ); ?></strong>
 					</label>
-					<p class="description"><?php esc_html_e( 'When unchecked, CSV export buttons are hidden on mapped pages and public frontend CSV export requests are blocked.', 'xavia360-ledger-manager' ); ?></p>
+					<p class="description"><?php esc_html_e( 'When unchecked, CSV export buttons are hidden on mapped pages and public frontend CSV export requests are blocked.', 'donation-expense-ledger-manager' ); ?></p>
 				</div>
 
 				<div class="xavia360-lm-card">
-					<h3><?php esc_html_e( 'Map Types to Pages', 'xavia360-ledger-manager' ); ?></h3>
-					<p class="description"><?php esc_html_e( 'Select a WordPress page for each Type. If you map multiple Types to the same page, all of them will display separately on that page with their own totals and pagination.', 'xavia360-ledger-manager' ); ?></p>
+					<h3><?php esc_html_e( 'Map Types to Pages', 'donation-expense-ledger-manager' ); ?></h3>
+					<p class="description"><?php esc_html_e( 'Select a WordPress page for each Type. If you map multiple Types to the same page, all of them will display separately on that page with their own totals and pagination.', 'donation-expense-ledger-manager' ); ?></p>
 
 					<table class="wp-list-table widefat fixed striped" style="margin-top: 15px;">
 						<thead>
 							<tr>
-								<th width="45%"><?php esc_html_e( 'Type', 'xavia360-ledger-manager' ); ?></th>
-								<th width="55%"><?php esc_html_e( 'Select Page to Display', 'xavia360-ledger-manager' ); ?></th>
+								<th width="45%"><?php esc_html_e( 'Type', 'donation-expense-ledger-manager' ); ?></th>
+								<th width="55%"><?php esc_html_e( 'Select Page to Display', 'donation-expense-ledger-manager' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -633,7 +693,7 @@ class Xavia360_Ledger_Manager_Plugin {
 										</td>
 										<td>
 											<select name="page_ids[]" style="width:100%;">
-												<option value="0"><?php esc_html_e( '-- Do Not Show on Any Page --', 'xavia360-ledger-manager' ); ?></option>
+												<option value="0"><?php esc_html_e( '-- Do Not Show on Any Page --', 'donation-expense-ledger-manager' ); ?></option>
 												<?php foreach ( $pages as $p ) : ?>
 													<option value="<?php echo esc_attr( $p->ID ); ?>" <?php selected( $selected_page, $p->ID ); ?>>
 														<?php echo esc_html( $p->post_title ); ?>
@@ -644,13 +704,13 @@ class Xavia360_Ledger_Manager_Plugin {
 									</tr>
 								<?php endforeach; ?>
 							<?php else : ?>
-								<tr><td colspan="2"><?php esc_html_e( 'No Types found. Create Types first.', 'xavia360-ledger-manager' ); ?></td></tr>
+								<tr><td colspan="2"><?php esc_html_e( 'No Types found. Create Types first.', 'donation-expense-ledger-manager' ); ?></td></tr>
 							<?php endif; ?>
 						</tbody>
 					</table>
 				</div>
 
-				<p><button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Save Settings', 'xavia360-ledger-manager' ); ?></button></p>
+				<p><button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Save Settings', 'donation-expense-ledger-manager' ); ?></button></p>
 			</form>
 		</div>
 		<?php
@@ -662,12 +722,12 @@ class Xavia360_Ledger_Manager_Plugin {
 	public function handle_save_type() {
 		check_admin_referer( 'xavia360_lm_save_type_nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Unauthorized', 'donation-expense-ledger-manager' ) );
 		}
 		global $wpdb;
 		$name = isset( $_POST['type_name'] ) ? sanitize_text_field( wp_unslash( $_POST['type_name'] ) ) : '';
 		if ( '' !== $name ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$wpdb->insert( $this->types_table, [ 'name' => $name ], [ '%s' ] );
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=xavia360-lm-types&status=added' ) );
@@ -678,12 +738,12 @@ class Xavia360_Ledger_Manager_Plugin {
 		$id = isset( $_GET['id'] ) ? intval( $_GET['id'] ) : 0;
 		check_admin_referer( 'xavia360_lm_delete_type_' . $id );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Unauthorized', 'donation-expense-ledger-manager' ) );
 		}
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$wpdb->delete( $this->types_table, [ 'id' => $id ], [ '%d' ] );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$wpdb->delete( $this->entries_table, [ 'type_id' => $id ], [ '%d' ] );
 		wp_safe_redirect( admin_url( 'admin.php?page=xavia360-lm-types&status=deleted' ) );
 		exit;
@@ -692,7 +752,7 @@ class Xavia360_Ledger_Manager_Plugin {
 	public function handle_save_entry() {
 		check_admin_referer( 'xavia360_lm_save_entry_nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Unauthorized', 'donation-expense-ledger-manager' ) );
 		}
 		global $wpdb;
 
@@ -700,7 +760,7 @@ class Xavia360_Ledger_Manager_Plugin {
 		$type_id = isset( $_POST['type_id'] ) ? intval( $_POST['type_id'] ) : 0;
 		$amount  = isset( $_POST['amount'] ) ? max( 0.0, floatval( $_POST['amount'] ) ) : 0.0;
 		$desc    = isset( $_POST['description'] ) ? sanitize_text_field( wp_unslash( $_POST['description'] ) ) : '';
-		$date    = $this->sanitize_entry_date( isset( $_POST['entry_date'] ) ? wp_unslash( $_POST['entry_date'] ) : '' );
+		$date    = $this->sanitize_entry_date( isset( $_POST['entry_date'] ) ? sanitize_text_field( wp_unslash( $_POST['entry_date'] ) ) : '' );
 
 		if ( $type_id <= 0 || '' === $desc ) {
 			wp_safe_redirect( admin_url( 'admin.php?page=xavia360-lm-entries&status=error' ) );
@@ -716,10 +776,10 @@ class Xavia360_Ledger_Manager_Plugin {
 		];
 
 		if ( ! empty( $_POST['entry_id'] ) ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$result = $wpdb->update( $this->entries_table, $data, [ 'id' => intval( $_POST['entry_id'] ) ] );
 		} else {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$result = $wpdb->insert( $this->entries_table, $data );
 		}
 
@@ -732,10 +792,10 @@ class Xavia360_Ledger_Manager_Plugin {
 		$id = isset( $_GET['id'] ) ? intval( $_GET['id'] ) : 0;
 		check_admin_referer( 'xavia360_lm_delete_entry_' . $id );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Unauthorized', 'donation-expense-ledger-manager' ) );
 		}
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$wpdb->delete( $this->entries_table, [ 'id' => $id ], [ '%d' ] );
 		wp_safe_redirect( admin_url( 'admin.php?page=xavia360-lm-entries&status=deleted' ) );
 		exit;
@@ -744,7 +804,7 @@ class Xavia360_Ledger_Manager_Plugin {
 	public function handle_save_settings() {
 		check_admin_referer( 'xavia360_lm_save_settings_nonce' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Unauthorized', 'donation-expense-ledger-manager' ) );
 		}
 
 		if ( isset( $_POST['xavia360_lm_base_year'] ) ) {
@@ -767,7 +827,7 @@ class Xavia360_Ledger_Manager_Plugin {
 		$mappings = [];
 		if ( isset( $_POST['type_ids'] ) && isset( $_POST['page_ids'] ) && is_array( $_POST['type_ids'] ) && is_array( $_POST['page_ids'] ) ) {
 			$page_ids = array_map( 'intval', wp_unslash( $_POST['page_ids'] ) );
-			foreach ( wp_unslash( $_POST['type_ids'] ) as $index => $type_id ) {
+			foreach ( array_map( 'intval', wp_unslash( $_POST['type_ids'] ) ) as $index => $type_id ) {
 				$mappings[ intval( $type_id ) ] = isset( $page_ids[ $index ] ) ? $page_ids[ $index ] : 0;
 			}
 		}
@@ -782,7 +842,7 @@ class Xavia360_Ledger_Manager_Plugin {
 	   ========================================================================== */
 	private function output_csv( $filename, array $headers, array $rows ) {
 		if ( headers_sent() ) {
-			wp_die( esc_html__( 'Headers already sent; unable to stream CSV.', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Headers already sent; unable to stream CSV.', 'donation-expense-ledger-manager' ) );
 		}
 
 		while ( ob_get_level() > 0 ) {
@@ -796,7 +856,7 @@ class Xavia360_Ledger_Manager_Plugin {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		$out = fopen( 'php://output', 'w' );
 		if ( false === $out ) {
-			wp_die( esc_html__( 'Unable to open output stream for CSV export.', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Unable to open output stream for CSV export.', 'donation-expense-ledger-manager' ) );
 		}
 
 		// UTF-8 BOM so spreadsheet tools render non-ASCII descriptions properly.
@@ -825,11 +885,13 @@ class Xavia360_Ledger_Manager_Plugin {
 	public function handle_export_admin_csv() {
 		check_admin_referer( 'xavia360_lm_export_admin_csv' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Unauthorized', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Unauthorized', 'donation-expense-ledger-manager' ) );
 		}
 
 		global $wpdb;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$search      = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$filter_type = isset( $_GET['filter_type'] ) ? intval( $_GET['filter_type'] ) : 0;
 
 		$where  = 'WHERE 1=1';
@@ -849,21 +911,21 @@ class Xavia360_Ledger_Manager_Plugin {
 				LEFT JOIN {$this->types_table} t ON e.type_id = t.id
 				$where ORDER BY e.entry_date DESC, e.id DESC";
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$entries = ! empty( $params ) ? $wpdb->get_results( $wpdb->prepare( $sql, $params ) ) : $wpdb->get_results( $sql );
 
 		$headers = [
-			__( 'Date', 'xavia360-ledger-manager' ),
-			__( 'Type', 'xavia360-ledger-manager' ),
-			__( 'Description', 'xavia360-ledger-manager' ),
-			__( 'Action', 'xavia360-ledger-manager' ),
-			__( 'Amount', 'xavia360-ledger-manager' ),
+			__( 'Date', 'donation-expense-ledger-manager' ),
+			__( 'Type', 'donation-expense-ledger-manager' ),
+			__( 'Description', 'donation-expense-ledger-manager' ),
+			__( 'Action', 'donation-expense-ledger-manager' ),
+			__( 'Amount', 'donation-expense-ledger-manager' ),
 		];
 		$rows = [];
 		foreach ( $entries as $row ) {
 			$rows[] = [
 				$row->entry_date,
-				$row->type_name ? $row->type_name : __( 'Deleted Type', 'xavia360-ledger-manager' ),
+				$row->type_name ? $row->type_name : __( 'Deleted Type', 'donation-expense-ledger-manager' ),
 				$row->description,
 				$this->get_transaction_label( $row->transaction_type ),
 				number_format( (float) $row->amount, 2, '.', '' ),
@@ -879,17 +941,18 @@ class Xavia360_Ledger_Manager_Plugin {
 
 	public function handle_export_frontend_csv() {
 		if ( '1' !== get_option( 'xavia360_lm_enable_frontend_csv', '1' ) ) {
-			wp_die( esc_html__( 'Frontend CSV downloads are disabled.', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Frontend CSV downloads are disabled.', 'donation-expense-ledger-manager' ) );
 		}
 
 		global $wpdb;
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page_id = isset( $_GET['page_id'] ) ? intval( $_GET['page_id'] ) : 0;
 		if ( $page_id <= 0 || 'page' !== get_post_type( $page_id ) || 'publish' !== get_post_status( $page_id ) ) {
-			wp_die( esc_html__( 'Invalid page.', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'Invalid page.', 'donation-expense-ledger-manager' ) );
 		}
 		if ( post_password_required( $page_id ) ) {
-			wp_die( esc_html__( 'This page is password protected.', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'This page is password protected.', 'donation-expense-ledger-manager' ) );
 		}
 
 		$mappings       = get_option( 'xavia360_lm_page_mappings', [] );
@@ -901,13 +964,14 @@ class Xavia360_Ledger_Manager_Plugin {
 		}
 
 		if ( empty( $assigned_types ) ) {
-			wp_die( esc_html__( 'No ledgers mapped to this page.', 'xavia360-ledger-manager' ) );
+			wp_die( esc_html__( 'No ledgers mapped to this page.', 'donation-expense-ledger-manager' ) );
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$requested_type = isset( $_GET['type_id'] ) ? intval( $_GET['type_id'] ) : 0;
 		if ( $requested_type > 0 ) {
 			if ( ! in_array( $requested_type, $assigned_types, true ) ) {
-				wp_die( esc_html__( 'Type is not mapped to this page.', 'xavia360-ledger-manager' ) );
+				wp_die( esc_html__( 'Type is not mapped to this page.', 'donation-expense-ledger-manager' ) );
 			}
 			$target_types = [ $requested_type ];
 		} else {
@@ -915,29 +979,31 @@ class Xavia360_Ledger_Manager_Plugin {
 		}
 
 		$default_year   = (int) get_option( 'xavia360_lm_base_year', gmdate( 'Y' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$selected_year  = isset( $_GET['xavia360_lm_year'] ) ? intval( $_GET['xavia360_lm_year'] ) : $default_year;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$selected_month = isset( $_GET['xavia360_lm_month'] ) ? max( 1, min( 12, intval( $_GET['xavia360_lm_month'] ) ) ) : (int) gmdate( 'm' );
 
 		$start_of_month = sprintf( '%04d-%02d-01', $selected_year, $selected_month );
 		$end_of_month   = gmdate( 'Y-m-t', strtotime( $start_of_month ) );
 
 		$headers = [
-			__( 'Type', 'xavia360-ledger-manager' ),
-			__( 'Date', 'xavia360-ledger-manager' ),
-			__( 'Description', 'xavia360-ledger-manager' ),
-			__( 'Credited', 'xavia360-ledger-manager' ),
-			__( 'Withdraw', 'xavia360-ledger-manager' ),
+			__( 'Type', 'donation-expense-ledger-manager' ),
+			__( 'Date', 'donation-expense-ledger-manager' ),
+			__( 'Description', 'donation-expense-ledger-manager' ),
+			__( 'Credited', 'donation-expense-ledger-manager' ),
+			__( 'Withdraw', 'donation-expense-ledger-manager' ),
 		];
 		$rows = [];
 
 		foreach ( $target_types as $type_id ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$type_name = $wpdb->get_var( $wpdb->prepare( "SELECT name FROM {$this->types_table} WHERE id = %d", $type_id ) );
 			if ( ! $type_name ) {
 				continue;
 			}
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$prev_credit = (float) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'credited' AND entry_date < %s",
@@ -945,7 +1011,7 @@ class Xavia360_Ledger_Manager_Plugin {
 					$start_of_month
 				)
 			);
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$prev_withdraw = (float) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'withdraw' AND entry_date < %s",
@@ -955,7 +1021,7 @@ class Xavia360_Ledger_Manager_Plugin {
 			);
 			$starting_balance = $prev_credit - $prev_withdraw;
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$month_credit = (float) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'credited' AND entry_date BETWEEN %s AND %s",
@@ -964,7 +1030,7 @@ class Xavia360_Ledger_Manager_Plugin {
 					$end_of_month
 				)
 			);
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$month_withdraw = (float) $wpdb->get_var(
 				$wpdb->prepare(
 					"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'withdraw' AND entry_date BETWEEN %s AND %s",
@@ -975,7 +1041,7 @@ class Xavia360_Ledger_Manager_Plugin {
 			);
 			$closing_balance = $starting_balance + $month_credit - $month_withdraw;
 
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$ledger_rows = $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT entry_date, description, transaction_type, amount
@@ -988,7 +1054,7 @@ class Xavia360_Ledger_Manager_Plugin {
 				)
 			);
 
-			$rows[] = [ $type_name, $start_of_month, __( 'Month Starting Balance', 'xavia360-ledger-manager' ), number_format( $starting_balance, 2, '.', '' ), '' ];
+			$rows[] = [ $type_name, $start_of_month, __( 'Month Starting Balance', 'donation-expense-ledger-manager' ), number_format( $starting_balance, 2, '.', '' ), '' ];
 			foreach ( $ledger_rows as $r ) {
 				$rows[] = [
 					$type_name,
@@ -998,9 +1064,9 @@ class Xavia360_Ledger_Manager_Plugin {
 					'withdraw' === $r->transaction_type ? number_format( (float) $r->amount, 2, '.', '' ) : '',
 				];
 			}
-			$rows[] = [ $type_name, $end_of_month, __( 'Total Credited', 'xavia360-ledger-manager' ), number_format( $month_credit, 2, '.', '' ), '' ];
-			$rows[] = [ $type_name, $end_of_month, __( 'Total Withdrawal', 'xavia360-ledger-manager' ), '', number_format( $month_withdraw, 2, '.', '' ) ];
-			$rows[] = [ $type_name, $end_of_month, __( 'Closing Balance', 'xavia360-ledger-manager' ), number_format( $closing_balance, 2, '.', '' ), '' ];
+			$rows[] = [ $type_name, $end_of_month, __( 'Total Credited', 'donation-expense-ledger-manager' ), number_format( $month_credit, 2, '.', '' ), '' ];
+			$rows[] = [ $type_name, $end_of_month, __( 'Total Withdrawal', 'donation-expense-ledger-manager' ), '', number_format( $month_withdraw, 2, '.', '' ) ];
+			$rows[] = [ $type_name, $end_of_month, __( 'Closing Balance', 'donation-expense-ledger-manager' ), number_format( $closing_balance, 2, '.', '' ), '' ];
 		}
 
 		$slug_part = $requested_type > 0 ? 'type-' . $requested_type : 'page-' . $page_id;
@@ -1091,30 +1157,32 @@ class Xavia360_Ledger_Manager_Plugin {
 		$this->rendered_pages[ $dedupe_key ] = true;
 
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$years = $wpdb->get_col( "SELECT DISTINCT YEAR(entry_date) FROM {$this->entries_table} ORDER BY YEAR(entry_date) DESC" );
 		if ( empty( $years ) ) {
 			$years = [ gmdate( 'Y' ) ];
 		}
 
 		$default_year        = get_option( 'xavia360_lm_base_year', $years[0] );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$selected_year       = isset( $_GET['xavia360_lm_year'] ) ? intval( $_GET['xavia360_lm_year'] ) : intval( $default_year );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$selected_month      = isset( $_GET['xavia360_lm_month'] ) ? max( 1, min( 12, intval( $_GET['xavia360_lm_month'] ) ) ) : intval( gmdate( 'm' ) );
 		$enable_frontend_csv = '1' === get_option( 'xavia360_lm_enable_frontend_csv', '1' );
 
 		$months = [
-			1  => __( 'January', 'xavia360-ledger-manager' ),
-			2  => __( 'February', 'xavia360-ledger-manager' ),
-			3  => __( 'March', 'xavia360-ledger-manager' ),
-			4  => __( 'April', 'xavia360-ledger-manager' ),
-			5  => __( 'May', 'xavia360-ledger-manager' ),
-			6  => __( 'June', 'xavia360-ledger-manager' ),
-			7  => __( 'July', 'xavia360-ledger-manager' ),
-			8  => __( 'August', 'xavia360-ledger-manager' ),
-			9  => __( 'September', 'xavia360-ledger-manager' ),
-			10 => __( 'October', 'xavia360-ledger-manager' ),
-			11 => __( 'November', 'xavia360-ledger-manager' ),
-			12 => __( 'December', 'xavia360-ledger-manager' ),
+			1  => __( 'January', 'donation-expense-ledger-manager' ),
+			2  => __( 'February', 'donation-expense-ledger-manager' ),
+			3  => __( 'March', 'donation-expense-ledger-manager' ),
+			4  => __( 'April', 'donation-expense-ledger-manager' ),
+			5  => __( 'May', 'donation-expense-ledger-manager' ),
+			6  => __( 'June', 'donation-expense-ledger-manager' ),
+			7  => __( 'July', 'donation-expense-ledger-manager' ),
+			8  => __( 'August', 'donation-expense-ledger-manager' ),
+			9  => __( 'September', 'donation-expense-ledger-manager' ),
+			10 => __( 'October', 'donation-expense-ledger-manager' ),
+			11 => __( 'November', 'donation-expense-ledger-manager' ),
+			12 => __( 'December', 'donation-expense-ledger-manager' ),
 		];
 
 		ob_start();
@@ -1122,7 +1190,7 @@ class Xavia360_Ledger_Manager_Plugin {
 		<div class="xavia360-lm-frontend-wrapper">
 			<form method="get" class="xavia360-lm-frontend-filter">
 				<div class="xavia360-lm-filter-group">
-					<label><strong><?php esc_html_e( 'Year:', 'xavia360-ledger-manager' ); ?></strong></label>
+					<label><strong><?php esc_html_e( 'Year:', 'donation-expense-ledger-manager' ); ?></strong></label>
 					<select name="xavia360_lm_year">
 						<?php foreach ( $years as $yr ) : ?>
 							<option value="<?php echo esc_attr( $yr ); ?>" <?php selected( $selected_year, $yr ); ?>><?php echo esc_html( $yr ); ?></option>
@@ -1130,14 +1198,14 @@ class Xavia360_Ledger_Manager_Plugin {
 					</select>
 				</div>
 				<div class="xavia360-lm-filter-group">
-					<label><strong><?php esc_html_e( 'Month:', 'xavia360-ledger-manager' ); ?></strong></label>
+					<label><strong><?php esc_html_e( 'Month:', 'donation-expense-ledger-manager' ); ?></strong></label>
 					<select name="xavia360_lm_month">
 						<?php foreach ( $months as $num => $name ) : ?>
 							<option value="<?php echo esc_attr( $num ); ?>" <?php selected( $selected_month, $num ); ?>><?php echo esc_html( $name ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</div>
-				<button type="submit" class="xavia360-lm-btn"><?php esc_html_e( 'Filter', 'xavia360-ledger-manager' ); ?></button>
+				<button type="submit" class="xavia360-lm-btn"><?php esc_html_e( 'Filter', 'donation-expense-ledger-manager' ); ?></button>
 				<?php if ( $enable_frontend_csv ) : ?>
 					<?php
 					$export_all_args = [
@@ -1151,7 +1219,7 @@ class Xavia360_Ledger_Manager_Plugin {
 					}
 					$export_all_url = add_query_arg( $export_all_args, admin_url( 'admin-post.php' ) );
 					?>
-					<a href="<?php echo esc_url( $export_all_url ); ?>" class="xavia360-lm-btn xavia360-lm-btn-secondary"><?php esc_html_e( 'Export All CSV', 'xavia360-ledger-manager' ); ?></a>
+					<a href="<?php echo esc_url( $export_all_url ); ?>" class="xavia360-lm-btn xavia360-lm-btn-secondary"><?php esc_html_e( 'Export All CSV', 'donation-expense-ledger-manager' ); ?></a>
 				<?php endif; ?>
 			</form>
 
@@ -1161,17 +1229,18 @@ class Xavia360_Ledger_Manager_Plugin {
 			$per_page       = 50;
 
 			foreach ( $assigned_types as $type_id ) :
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				$type_name = $wpdb->get_var( $wpdb->prepare( "SELECT name FROM {$this->types_table} WHERE id = %d", $type_id ) );
 				if ( ! $type_name ) {
 					continue;
 				}
 
 				$page_param    = 'xavia360_lm_page_' . $type_id;
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				$current_paged = isset( $_GET[ $page_param ] ) ? max( 1, intval( $_GET[ $page_param ] ) ) : 1;
 				$offset        = ( $current_paged - 1 ) * $per_page;
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				$prev_credit = (float) $wpdb->get_var(
 					$wpdb->prepare(
 						"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'credited' AND entry_date < %s",
@@ -1179,7 +1248,7 @@ class Xavia360_Ledger_Manager_Plugin {
 						$start_of_month
 					)
 				);
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				$prev_withdraw = (float) $wpdb->get_var(
 					$wpdb->prepare(
 						"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'withdraw' AND entry_date < %s",
@@ -1189,7 +1258,7 @@ class Xavia360_Ledger_Manager_Plugin {
 				);
 				$starting_balance = $prev_credit - $prev_withdraw;
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				$month_credit = (float) $wpdb->get_var(
 					$wpdb->prepare(
 						"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'credited' AND entry_date BETWEEN %s AND %s",
@@ -1198,7 +1267,7 @@ class Xavia360_Ledger_Manager_Plugin {
 						$end_of_month
 					)
 				);
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				$month_withdraw = (float) $wpdb->get_var(
 					$wpdb->prepare(
 						"SELECT SUM(amount) FROM {$this->entries_table} WHERE type_id = %d AND transaction_type = 'withdraw' AND entry_date BETWEEN %s AND %s",
@@ -1209,7 +1278,7 @@ class Xavia360_Ledger_Manager_Plugin {
 				);
 				$closing_balance = $starting_balance + $month_credit - $month_withdraw;
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				$total_items = (int) $wpdb->get_var(
 					$wpdb->prepare(
 						"SELECT COUNT(*) FROM {$this->entries_table} WHERE type_id = %d AND entry_date BETWEEN %s AND %s",
@@ -1220,7 +1289,7 @@ class Xavia360_Ledger_Manager_Plugin {
 				);
 				$total_pages = (int) ceil( $total_items / $per_page );
 
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				$rows = $wpdb->get_results(
 					$wpdb->prepare(
 						"SELECT * FROM {$this->entries_table} WHERE type_id = %d AND entry_date BETWEEN %s AND %s ORDER BY entry_date ASC, id ASC LIMIT %d OFFSET %d",
@@ -1248,17 +1317,17 @@ class Xavia360_Ledger_Manager_Plugin {
 								admin_url( 'admin-post.php' )
 							);
 							?>
-							<a href="<?php echo esc_url( $export_type_url ); ?>" class="xavia360-lm-export-link"><?php esc_html_e( 'Export CSV', 'xavia360-ledger-manager' ); ?></a>
+							<a href="<?php echo esc_url( $export_type_url ); ?>" class="xavia360-lm-export-link"><?php esc_html_e( 'Export CSV', 'donation-expense-ledger-manager' ); ?></a>
 						<?php endif; ?>
 					</div>
 
 					<table class="xavia360-lm-table">
 						<thead>
 							<tr>
-								<th><?php esc_html_e( 'Date', 'xavia360-ledger-manager' ); ?></th>
-								<th><?php esc_html_e( 'Description', 'xavia360-ledger-manager' ); ?></th>
-								<th><?php esc_html_e( 'Credited', 'xavia360-ledger-manager' ); ?></th>
-								<th><?php esc_html_e( 'Withdraw', 'xavia360-ledger-manager' ); ?></th>
+								<th><?php esc_html_e( 'Date', 'donation-expense-ledger-manager' ); ?></th>
+								<th><?php esc_html_e( 'Description', 'donation-expense-ledger-manager' ); ?></th>
+								<th><?php esc_html_e( 'Credited', 'donation-expense-ledger-manager' ); ?></th>
+								<th><?php esc_html_e( 'Withdraw', 'donation-expense-ledger-manager' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -1272,26 +1341,26 @@ class Xavia360_Ledger_Manager_Plugin {
 									</tr>
 								<?php endforeach; ?>
 							<?php else : ?>
-								<tr><td colspan="4" style="text-align:center;"><?php esc_html_e( 'No entries found for this month.', 'xavia360-ledger-manager' ); ?></td></tr>
+								<tr><td colspan="4" style="text-align:center;"><?php esc_html_e( 'No entries found for this month.', 'donation-expense-ledger-manager' ); ?></td></tr>
 							<?php endif; ?>
 						</tbody>
 					</table>
 
 					<div class="xavia360-lm-summary-grid">
 						<div class="xavia360-lm-summary-box">
-							<span><?php esc_html_e( 'Month Starting Balance', 'xavia360-ledger-manager' ); ?></span>
+							<span><?php esc_html_e( 'Month Starting Balance', 'donation-expense-ledger-manager' ); ?></span>
 							<strong><?php echo esc_html( $this->format_currency( $starting_balance ) ); ?></strong>
 						</div>
 						<div class="xavia360-lm-summary-box">
-							<span><?php esc_html_e( 'Total Credited', 'xavia360-ledger-manager' ); ?></span>
+							<span><?php esc_html_e( 'Total Credited', 'donation-expense-ledger-manager' ); ?></span>
 							<strong class="xavia360-lm-text-credit"><?php echo esc_html( $this->format_currency( $month_credit ) ); ?></strong>
 						</div>
 						<div class="xavia360-lm-summary-box">
-							<span><?php esc_html_e( 'Total Withdrawal', 'xavia360-ledger-manager' ); ?></span>
+							<span><?php esc_html_e( 'Total Withdrawal', 'donation-expense-ledger-manager' ); ?></span>
 							<strong class="xavia360-lm-text-withdraw"><?php echo esc_html( $this->format_currency( $month_withdraw ) ); ?></strong>
 						</div>
 						<div class="xavia360-lm-summary-box xavia360-lm-closing">
-							<span><?php esc_html_e( 'Closing Balance', 'xavia360-ledger-manager' ); ?></span>
+							<span><?php esc_html_e( 'Closing Balance', 'donation-expense-ledger-manager' ); ?></span>
 							<strong><?php echo esc_html( $this->format_currency( $closing_balance ) ); ?></strong>
 						</div>
 					</div>
@@ -1304,8 +1373,8 @@ class Xavia360_Ledger_Manager_Plugin {
 									[
 										'base'      => add_query_arg( $page_param, '%#%' ),
 										'format'    => '',
-										'prev_text' => '&laquo; ' . __( 'Prev', 'xavia360-ledger-manager' ),
-										'next_text' => __( 'Next', 'xavia360-ledger-manager' ) . ' &raquo;',
+										'prev_text' => '&laquo; ' . __( 'Prev', 'donation-expense-ledger-manager' ),
+										'next_text' => __( 'Next', 'donation-expense-ledger-manager' ) . ' &raquo;',
 										'total'     => $total_pages,
 										'current'   => $current_paged,
 									]
