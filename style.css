@@ -1,0 +1,185 @@
+/* Admin Styles */
+.xavia360-lm-card {
+	background: #fff;
+	border: 1px solid #ccd0d4;
+	padding: 16px 20px;
+	margin: 15px 0 25px;
+	border-radius: 4px;
+}
+.xavia360-lm-form-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 15px;
+}
+.xavia360-lm-form-grid input,
+.xavia360-lm-form-grid select {
+	width: 100%;
+	margin-top: 4px;
+}
+.xavia360-lm-full-width {
+	grid-column: span 4;
+}
+.xavia360-lm-search-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 15px;
+	align-items: center;
+}
+.xavia360-lm-badge {
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+}
+.xavia360-lm-credit {
+	background: #e6f4ea;
+	color: #137333;
+}
+.xavia360-lm-withdraw {
+	background: #fce8e6;
+	color: #c5221f;
+}
+
+/* Frontend Styles */
+.xavia360-lm-frontend-wrapper {
+	margin: 30px 0;
+	font-family: inherit;
+}
+.xavia360-lm-frontend-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+	align-items: center;
+	background: #f8f9fa;
+	padding: 15px;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	margin-bottom: 25px;
+}
+.xavia360-lm-filter-group select {
+	padding: 6px 10px;
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	margin-left: 6px;
+}
+.xavia360-lm-btn {
+	padding: 7px 18px;
+	background: #2563eb;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-block;
+}
+.xavia360-lm-btn:hover {
+	background: #1d4ed8;
+	color: #fff;
+}
+.xavia360-lm-btn-secondary {
+	background: #0f766e;
+}
+.xavia360-lm-btn-secondary:hover {
+	background: #115e59;
+	color: #fff;
+}
+
+.xavia360-lm-ledger-section {
+	margin-bottom: 45px;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 20px;
+	background: #fff;
+}
+.xavia360-lm-section-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	border-bottom: 2px solid #e2e8f0;
+	padding-bottom: 8px;
+	margin-bottom: 15px;
+}
+.xavia360-lm-section-header h3 {
+	margin: 0;
+}
+.xavia360-lm-export-link {
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	color: #2563eb;
+}
+.xavia360-lm-export-link:hover {
+	text-decoration: underline;
+}
+
+.xavia360-lm-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 15px;
+}
+.xavia360-lm-table th,
+.xavia360-lm-table td {
+	border: 1px solid #e2e8f0;
+	padding: 10px;
+	text-align: left;
+}
+.xavia360-lm-table th {
+	background: #f1f5f9;
+	font-weight: 600;
+}
+.xavia360-lm-text-credit {
+	color: #15803d;
+	font-weight: 600;
+}
+.xavia360-lm-text-withdraw {
+	color: #b91c1c;
+	font-weight: 600;
+}
+
+.xavia360-lm-summary-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	margin-top: 15px;
+}
+.xavia360-lm-summary-box {
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	padding: 12px;
+	border-radius: 5px;
+	text-align: center;
+}
+.xavia360-lm-summary-box span {
+	display: block;
+	font-size: 13px;
+	color: #64748b;
+	margin-bottom: 4px;
+}
+.xavia360-lm-summary-box strong {
+	font-size: 18px;
+}
+.xavia360-lm-closing {
+	background: #eff6ff;
+	border-color: #bfdbfe;
+}
+.xavia360-lm-pagination {
+	margin-top: 15px;
+	text-align: center;
+}
+.xavia360-lm-pagination a,
+.xavia360-lm-pagination span {
+	display: inline-block;
+	padding: 6px 12px;
+	margin: 0 3px;
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	text-decoration: none;
+	color: #334155;
+}
+.xavia360-lm-pagination .current {
+	background: #2563eb;
+	color: #fff;
+	border-color: #2563eb;
+}

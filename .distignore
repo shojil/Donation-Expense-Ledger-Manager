@@ -1,0 +1,21 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+.svn
+
+# Editors & OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Dev & testing
+node_modules
+vendor
+tests
+phpunit.xml*
+phpcs.xml*
+composer.*
+package*.json
+.distignore
